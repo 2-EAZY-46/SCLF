@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Property Manager Bot</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <header id="header">
+        <div>
+          <h1>Property Assistant</h1>
+          <p>Report repairs, check rent, or see inspections.</p>
+        </div>
+        <div class="status-dot"></div>
+      </header>
+
+      <div id="quick-actions">
+        <button data-action="help">Help</button>
+        <button data-action="issue">Report issue</button>
+        <button data-action="rent">Rent status</button>
+        <button data-action="inspection">Inspection</button>
+        <button data-action="tickets">My tickets</button>
+      </div>
+
+      <div id="hint">
+        Tip: you can say things like “My oven is broken” or “What’s my rent status?”
+      </div>
+
+      <div id="messages"></div>
+
+      <form id="chat-form">
+        <input
+          id="message-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Type a message and press Enter…"
+        />
+        <button type="submit" id="send-button">Send</button>
+      </form>
+
+      <footer id="footer">
+        <small>Virtual assistant. For emergencies, call appropriate emergency services.</small>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
